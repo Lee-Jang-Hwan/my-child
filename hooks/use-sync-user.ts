@@ -34,12 +34,23 @@ export function useSyncUser() {
     // 동기화 실행
     const syncUser = async () => {
       try {
+        // 1. Sync user to Supabase
         const response = await fetch("/api/sync-user", {
           method: "POST",
         });
 
         if (!response.ok) {
           console.error("Failed to sync user:", await response.text());
+          return;
+        }
+
+        // 2. Initialize family for user
+        const familyResponse = await fetch("/api/families/init", {
+          method: "POST",
+        });
+
+        if (!familyResponse.ok) {
+          console.error("Failed to initialize family:", await familyResponse.text());
           return;
         }
 
